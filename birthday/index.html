@@ -3,20 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday! ✨</title>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <!-- External CSS -->
+    <title>BTS Birthday Celebration 💜</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+    <!-- Floating Background Stars & Hearts -->
+    <div class="stars-bg">
+        <span style="top: 10%; left: 15%;">✨</span>
+        <span style="top: 25%; left: 80%;">💜</span>
+        <span style="top: 75%; left: 10%;">🪐</span>
+        <span style="top: 85%; left: 85%;">✨</span>
+    </div>
+
     <div class="card">
         
-        <!-- PAGE 1: CANDLE BLOW -->
+        <!-- PAGE 1: BTS CANDLE BLOW -->
         <div class="page active" id="page1">
-            <h1>Make a Wish ✨</h1>
-            <p>Mombatti par click karke apni pyaari si khwahish maango...</p>
+            <div class="bts-logo"><i class="fa-solid fa-gem"></i></div>
+            <h1>Borahae Wish ✨</h1>
+            <p>Make a wish under the BTS galaxy... Mombatti par click karke bujhayein! 💜</p>
             
             <div class="candle-wrapper" onclick="blowCandle()">
                 <div class="candle">
@@ -27,18 +36,19 @@
             </div>
 
             <div>
-                <button class="btn disabled" id="nextBtn" onclick="nextPage(2)">Agley Step Par Chalein ➔</button>
+                <button class="btn disabled" id="nextBtn" onclick="nextPage(2)">BTS Galaxy Mein Dakhil Ho ➔</button>
             </div>
         </div>
 
-        <!-- PAGE 2: REALISTIC DARK VELVET CAKE -->
+        <!-- PAGE 2: BTS VELVET CAKE -->
         <div class="page" id="page2">
-            <h1>Happy Birthday Bestie! 🎉</h1>
-            <p>Aapke liye khaas Royal Dark Velvet Cake!</p>
+            <h1>Happy Birthday BTS FAN MINNU! 🎉</h1>
+            <p>Aapke liye special 3-Tier BTS Purple Velvet Cake!</p>
             
             <div class="cake-container">
+                <div class="bts-banner">BTS</div>
                 <div class="layer layer-top">
-                    <div class="golden-ball"></div>
+                    <div class="army-bomb-topper">💜</div>
                     <div class="drip"></div>
                 </div>
                 <div class="layer layer-middle">
@@ -51,24 +61,24 @@
             </div>
 
             <div>
-                <button class="btn" onclick="nextPage(3)">Birthday Letter Padhein ✉️</button>
+                <button class="btn" onclick="nextPage(3)">BTS Special Letter Padhein ✉️</button>
             </div>
         </div>
 
-        <!-- PAGE 3: DETAILED BIRTHDAY LETTER -->
+        <!-- PAGE 3: BTS HEARTFELT LETTER -->
         <div class="page" id="page3">
-            <h1>A Royal Note 💌</h1>
+            <h1>Magic Shop Note 💌</h1>
             
             <div class="letter-box">
-                <div class="letter-title">Dear Bestie,</div>
+                <div class="letter-title">Dear Bestie, 💜</div>
                 <div class="letter-content">
-                    <p>Salgirah BOHAT BOHAT Mubarak Ho! ✨</p>
-                    <p>Zindagi mein bohat se log aate hain aur chale jaate hain, lekin kuch log aapki rooh ka hissa ban jaate hain. Aap mere liye bilkul wahi dost hain—ek aisi naimat jiska shukriya main har roz bhi ada karoon toh kam hai.</p>
-                    <p>Main dua karta hoon ke yeh naya saal aapki zindagi mein beshumaar khushiyan, sachhi muskurahatein, aur har woh kamyabi le kar aaye jiske aap haqdaar hain. Aap jab bhi kisi mushkil se guzrein, toh yeh yaad rakhein ke aap ke andar ek bohot bari taaqat hai aur aap kabhi akele nahi hain.</p>
-                    <p>Aapki hansi, aapka pagalpan, aapka har waqt sath dena, aur har choti baat par support karna—yeh sab baatein meri zindagi ko bohat haseen banati hain. Hamesha aise hi chamakte raho, logon ki zindagi mein roshni bikhairte raho aur kabhi bhi apni yeh masoomiyat mat khona.</p>
-                    <p>Thank you so much for being you and for making this world a much better place just by existing. May all your dreams come true this year!</p>
+                    <p>Aapko Salgirah BOHAT BOHAT Mubarak ho! 🎈</p>
+                    <p>"In a world where you feel cold, you are my Spring Day." ✨</p>
+                    <p>BTS hamesha kehta hai ke **"Love Yourself"**, aur aaj ke din main aapko yaad dilaana chahti hoon ke aap kitne magical aur unique hain. Aapki maujoodgi meri zindagi ko *Dynamite* ki tarah bright banati hai!</p>
+                    <p>Meri dua hai ke yeh naya saal aapki zindagi mein *Mikrokosmos* ke taaron jaisi chamak, beshumaar khushiyan aur kamyabi le kar aaye. Jab bhi udas ho, yaad rakhna ke aapka apna *Magic Shop* hamesha khula hai.</p>
+                    <p>I PURPLE YOU FOREVER & ALWAYS! 💜✨</p>
                 </div>
-                <div class="sender-tag">~ Aapka Sab Se Pyaara Dost ❤️</div>
+                <div class="sender-tag">~ Aapki Pyaari Bestie 💜</div>
             </div>
 
             <div>
@@ -78,7 +88,6 @@
 
     </div>
 
-    <!-- External JavaScript -->
     <script src="script.js"></script>
 </body>
-</html>
+ </html>

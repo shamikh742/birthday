@@ -1,9 +1,9 @@
 :root {
-    --bg-dark: #0a0512;
-    --purple-glow: #9b51e0;
-    --purple-accent: #6c5ce7;
-    --purple-gold: #d8b4fe;
-    --accent: #c084fc;
+    --bg-dark: #07030d;
+    --bts-purple: #a855f7;
+    --bts-glow: #c084fc;
+    --bts-dark-purple: #3b0764;
+    --gold: #f1c40f;
 }
 
 * {
@@ -14,7 +14,7 @@
 }
 
 body {
-    background: radial-gradient(circle at center, #1b0c33 0%, var(--bg-dark) 100%);
+    background: radial-gradient(circle at center, #1e0533 0%, var(--bg-dark) 100%);
     color: #ffffff;
     font-family: 'Poppins', sans-serif;
     min-height: 100vh;
@@ -25,21 +25,42 @@ body {
     padding: 20px 0;
 }
 
+/* Background Stars */
+.stars-bg span {
+    position: absolute;
+    font-size: 1.5rem;
+    opacity: 0.6;
+    animation: float 4s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); opacity: 0.4; }
+    50% { transform: translateY(-15px) scale(1.2); opacity: 0.9; }
+}
+
 /* Card Container */
 .card {
-    background: rgba(20, 10, 35, 0.85);
-    border: 1px solid rgba(155, 81, 224, 0.3);
+    background: rgba(15, 5, 29, 0.88);
+    border: 1.5px solid rgba(192, 132, 252, 0.4);
     backdrop-filter: blur(20px);
     padding: 35px 25px;
     border-radius: 28px;
     width: 90%;
     max-width: 480px;
     text-align: center;
-    box-shadow: 0 0 50px rgba(108, 92, 231, 0.25);
+    box-shadow: 0 0 50px rgba(168, 85, 247, 0.3);
     position: relative;
+    z-index: 10;
 }
 
-/* Multi-Page Logic */
+.bts-logo {
+    font-size: 2rem;
+    color: var(--bts-glow);
+    margin-bottom: 5px;
+    text-shadow: 0 0 15px var(--bts-purple);
+}
+
+/* Page Layout */
 .page {
     display: none;
     flex-direction: column;
@@ -48,50 +69,47 @@ body {
     animation: fadeIn 0.8s ease-in-out forwards;
 }
 
-.page.active {
-    display: flex;
-}
+.page.active { display: flex; }
 
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(15px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* Headings & Text */
 h1 {
     font-family: 'Cinzel', serif;
     font-size: 2rem;
-    color: var(--purple-gold);
-    text-shadow: 0 0 15px rgba(155, 81, 224, 0.6);
+    color: var(--bts-glow);
+    text-shadow: 0 0 15px rgba(168, 85, 247, 0.6);
     margin-bottom: 10px;
 }
 
 p {
-    color: #a78bfa;
-    font-size: 0.95rem;
+    color: #d8b4fe;
+    font-size: 0.92rem;
     font-weight: 300;
     margin-bottom: 20px;
 }
 
-/* Buttons */
+/* BTS Styled Button */
 .btn {
     background: linear-gradient(135deg, #7c3aed 0%, #c084fc 100%);
     color: #fff;
-    padding: 14px 32px;
+    padding: 14px 28px;
     border: none;
     border-radius: 30px;
     font-family: 'Poppins', sans-serif;
     font-weight: 600;
-    font-size: 1rem;
+    font-size: 0.95rem;
     cursor: pointer;
-    box-shadow: 0 0 20px rgba(124, 58, 237, 0.5);
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.6);
     transition: all 0.3s ease;
     outline: none;
 }
 
 .btn:hover:not(.disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 0 30px rgba(192, 132, 252, 0.8);
+    box-shadow: 0 0 30px rgba(192, 132, 252, 0.9);
 }
 
 .btn.disabled {
@@ -100,21 +118,21 @@ p {
     box-shadow: none;
 }
 
-/* Page 1: Candle */
+/* Page 1: Purple Candle */
 .candle-wrapper {
-    margin: 40px 0;
+    margin: 35px 0;
     cursor: pointer;
     display: inline-block;
 }
 
 .candle {
     width: 38px;
-    height: 130px;
-    background: linear-gradient(to right, #4c1d95, #7c3aed, #a78bfa);
+    height: 125px;
+    background: linear-gradient(to right, #581c87, #9333ea, #c084fc);
     border-radius: 8px;
     position: relative;
     margin: 0 auto;
-    box-shadow: inset -5px 0 12px rgba(0,0,0,0.5), 0 0 20px rgba(124, 58, 237, 0.3);
+    box-shadow: inset -5px 0 12px rgba(0,0,0,0.5), 0 0 20px rgba(168, 85, 247, 0.4);
 }
 
 .wick {
@@ -158,8 +176,8 @@ p {
 .flame.off + .smoke { display: block; }
 
 @keyframes flicker {
-    0% { transform: translateX(-50%) scale(1) rotate(-1deg); }
-    100% { transform: translateX(-50%) scale(1.08) rotate(1deg); }
+    0% { transform: translateX(-50%) scale(1); }
+    100% { transform: translateX(-50%) scale(1.08); }
 }
 
 @keyframes rise {
@@ -167,10 +185,10 @@ p {
     100% { opacity: 0; transform: translateX(-50%) translateY(-40px) scale(2.5); }
 }
 
-/* Page 2: Cake */
+/* Page 2: BTS Cake */
 .cake-container {
     position: relative;
-    height: 200px;
+    height: 210px;
     margin: 20px 0 35px 0;
     display: flex;
     flex-direction: column;
@@ -186,33 +204,30 @@ p {
     box-shadow: 0 10px 20px rgba(0,0,0,0.8);
 }
 
-.layer {
-    position: absolute;
-    border-radius: 12px 12px 6px 6px;
-}
+.layer { position: absolute; border-radius: 12px 12px 6px 6px; }
 
 .layer-bottom {
     width: 200px;
     height: 70px;
     bottom: 12px;
-    background: linear-gradient(to right, #2e1065, #581c87, #2e1065);
-    box-shadow: inset 0 8px 0 #7e22ce, inset 0 -8px 0 #1e1b4b;
+    background: linear-gradient(to right, #3b0764, #6b21a8, #3b0764);
+    box-shadow: inset 0 8px 0 #9333ea, inset 0 -8px 0 #1e1b4b;
 }
 
 .layer-middle {
     width: 150px;
     height: 60px;
     bottom: 82px;
-    background: linear-gradient(to right, #3b0764, #6b21a8, #3b0764);
-    box-shadow: inset 0 8px 0 #9333ea, inset 0 -8px 0 #2e1065;
+    background: linear-gradient(to right, #581c87, #7e22ce, #581c87);
+    box-shadow: inset 0 8px 0 #a855f7, inset 0 -8px 0 #3b0764;
 }
 
 .layer-top {
     width: 100px;
     height: 50px;
     bottom: 142px;
-    background: linear-gradient(to right, #581c87, #a855f7, #581c87);
-    box-shadow: inset 0 8px 0 #c084fc;
+    background: linear-gradient(to right, #7e22ce, #c084fc, #7e22ce);
+    box-shadow: inset 0 8px 0 #e9d5ff;
 }
 
 .drip {
@@ -225,60 +240,64 @@ p {
     box-shadow: 0 2px 8px rgba(241, 196, 15, 0.5);
 }
 
-.golden-ball {
-    width: 14px;
-    height: 14px;
-    background: radial-gradient(circle at 30% 30%, #fff, #f1c40f, #b45309);
-    border-radius: 50%;
+.army-bomb-topper {
     position: absolute;
-    top: -16px;
+    top: -24px;
     left: 50%;
     transform: translateX(-50%);
-    box-shadow: 0 0 10px #f1c40f;
+    font-size: 1.4rem;
+    text-shadow: 0 0 12px var(--bts-glow);
 }
 
-/* Page 3: Letter Box */
+.bts-banner {
+    position: absolute;
+    bottom: 35px;
+    z-index: 15;
+    background: var(--gold);
+    color: #111;
+    font-weight: 700;
+    padding: 2px 12px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    box-shadow: 0 0 10px var(--gold);
+}
+
+/* Page 3: BTS Letter */
 .letter-box {
-    background: rgba(10, 5, 18, 0.6);
-    border: 1px dashed rgba(192, 132, 252, 0.4);
+    background: rgba(10, 3, 20, 0.7);
+    border: 1px dashed rgba(192, 132, 252, 0.5);
     border-radius: 18px;
-    padding: 25px 20px;
+    padding: 22px 18px;
     text-align: left;
-    max-height: 380px;
+    max-height: 360px;
     overflow-y: auto;
     margin-bottom: 25px;
-    box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.6);
 }
 
-.letter-box::-webkit-scrollbar {
-    width: 6px;
-}
-
-.letter-box::-webkit-scrollbar-thumb {
-    background: #7c3aed;
-    border-radius: 10px;
-}
+.letter-box::-webkit-scrollbar { width: 6px; }
+.letter-box::-webkit-scrollbar-thumb { background: #9333ea; border-radius: 10px; }
 
 .letter-title {
     font-family: 'Dancing Script', cursive;
-    font-size: 2.2rem;
-    color: var(--accent);
+    font-size: 2rem;
+    color: var(--bts-glow);
     text-align: center;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
 }
 
 .letter-content p {
     color: #e9d5ff;
-    font-size: 0.92rem;
-    line-height: 1.8;
+    font-size: 0.9rem;
+    line-height: 1.7;
     font-weight: 300;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
 }
 
 .sender-tag {
     text-align: right;
     font-weight: 600;
-    color: var(--accent);
-    font-size: 1rem;
-    margin-top: 20px;
+    color: var(--bts-glow);
+    font-size: 0.95rem;
+    margin-top: 15px;
 }

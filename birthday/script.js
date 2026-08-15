@@ -1,4 +1,4 @@
-// Function to switch pages
+// Function to switch between pages
 function nextPage(pageNumber) {
     document.querySelectorAll('.page').forEach(page => {
         page.classList.remove('active');
@@ -11,14 +11,14 @@ function blowCandle() {
     const flame = document.getElementById('flame');
     const nextBtn = document.getElementById('nextBtn');
     
-    // Extinguish flame
+    // Extinguish candle
     flame.classList.add('off');
     
     // Enable Next Button
     nextBtn.classList.remove('disabled');
 }
 
-// Function to reset back to Page 1
+// Function to restart presentation
 function restart() {
     const flame = document.getElementById('flame');
     const nextBtn = document.getElementById('nextBtn');
