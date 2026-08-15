@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make a Wish ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0512;
+            --purple-glow: #9b51e0;
+            --purple-accent: #6c5ce7;
+            --gold: #f1c40f;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: radial-gradient(circle at center, #1b0c33 0%, var(--bg-dark) 100%);
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(20, 10, 35, 0.75);
+            border: 1px solid rgba(155, 81, 224, 0.3);
+            backdrop-filter: blur(15px);
+            padding: 40px 30px;
+            border-radius: 28px;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(108, 92, 231, 0.2);
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            color: #d8b4fe;
+            text-shadow: 0 0 15px rgba(155, 81, 224, 0.6);
+            margin-bottom: 12px;
+        }
+
+        p { color: #a78bfa; font-size: 0.95rem; font-weight: 300; margin-bottom: 25px; }
+
+        /* Realistic Candle */
+        .candle-wrapper { margin: 50px 0; cursor: pointer; display: inline-block; }
+
+        .candle {
+            width: 38px;
+            height: 130px;
+            background: linear-gradient(to right, #4c1d95, #7c3aed, #a78bfa);
+            border-radius: 8px;
+            position: relative;
+            margin: 0 auto;
+            box-shadow: inset -5px 0 12px rgba(0,0,0,0.5), 0 0 20px rgba(124, 58, 237, 0.3);
+        }
+
+        .wick {
+            width: 4px;
+            height: 16px;
+            background: #111;
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .flame {
+            width: 24px;
+            height: 42px;
+            background: radial-gradient(ellipse at bottom, #ffffff 10%, #f1c40f 50%, #e67e22 80%, transparent 100%);
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -54px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 25px #f1c40f, 0 0 45px #e67e22;
+            animation: flicker 0.12s infinite alternate ease-in-out;
+        }
+
+        .flame.off { display: none; }
+
+        .smoke {
+            display: none;
+            width: 10px;
+            height: 25px;
+            background: rgba(200, 200, 200, 0.4);
+            border-radius: 50%;
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: rise 1.8s infinite ease-out;
+        }
+
+        .flame.off + .smoke { display: block; }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1) rotate(-1deg); }
+            100% { transform: translateX(-50%) scale(1.08) rotate(1deg); }
+        }
+
+        @keyframes rise {
+            0% { opacity: 0.8; transform: translateX(-50%) translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateX(-50%) translateY(-40px) scale(2.5); }
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #7c3aed 0%, #c084fc 100%);
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .btn.disabled {
+            opacity: 0.3;
+            pointer-events: none;
+            box-shadow: none;
+        }
+
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 0 30px rgba(192, 132, 252, 0.8); }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Make a Wish ✨</h1>
+        <p>Mombatti par click karke apni khwahish maango...</p>
+        
+        <div class="candle-wrapper" onclick="blowCandle()">
+            <div class="candle">
+                <div class="wick"></div>
+                <div class="flame" id="flame"></div>
+                <div class="smoke"></div>
+            </div>
+        </div>
+
+        <div>
+            <a href="{{ url_for('cake') }}" class="btn disabled" id="nextBtn">Agley Step Par Chalein ➔</a>
+        </div>
+    </div>
+
+    <script>
+        function blowCandle() {
+            document.getElementById('flame').classList.add('off');
+            document.getElementById('nextBtn').classList.remove('disabled');
+        }
+    </script>
+</body>
+</html>

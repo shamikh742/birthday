@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! ✨</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="card">
+        
+        <!-- PAGE 1: CANDLE BLOW -->
+        <div class="page active" id="page1">
+            <h1>Make a Wish ✨</h1>
+            <p>Mombatti par click karke apni pyaari si khwahish maango...</p>
+            
+            <div class="candle-wrapper" onclick="blowCandle()">
+                <div class="candle">
+                    <div class="wick"></div>
+                    <div class="flame" id="flame"></div>
+                    <div class="smoke"></div>
+                </div>
+            </div>
+
+            <div>
+                <button class="btn disabled" id="nextBtn" onclick="nextPage(2)">Agley Step Par Chalein ➔</button>
+            </div>
+        </div>
+
+        <!-- PAGE 2: REALISTIC DARK VELVET CAKE -->
+        <div class="page" id="page2">
+            <h1>Happy Birthday Bestie! 🎉</h1>
+            <p>Aapke liye khaas Royal Dark Velvet Cake!</p>
+            
+            <div class="cake-container">
+                <div class="layer layer-top">
+                    <div class="golden-ball"></div>
+                    <div class="drip"></div>
+                </div>
+                <div class="layer layer-middle">
+                    <div class="drip"></div>
+                </div>
+                <div class="layer layer-bottom">
+                    <div class="drip"></div>
+                </div>
+                <div class="plate"></div>
+            </div>
+
+            <div>
+                <button class="btn" onclick="nextPage(3)">Birthday Letter Padhein ✉️</button>
+            </div>
+        </div>
+
+        <!-- PAGE 3: DETAILED BIRTHDAY LETTER -->
+        <div class="page" id="page3">
+            <h1>A Royal Note 💌</h1>
+            
+            <div class="letter-box">
+                <div class="letter-title">Dear Bestie,</div>
+                <div class="letter-content">
+                    <p>Salgirah BOHAT BOHAT Mubarak Ho! ✨</p>
+                    <p>Zindagi mein bohat se log aate hain aur chale jaate hain, lekin kuch log aapki rooh ka hissa ban jaate hain. Aap mere liye bilkul wahi dost hain—ek aisi naimat jiska shukriya main har roz bhi ada karoon toh kam hai.</p>
+                    <p>Main dua karta hoon ke yeh naya saal aapki zindagi mein beshumaar khushiyan, sachhi muskurahatein, aur har woh kamyabi le kar aaye jiske aap haqdaar hain. Aap jab bhi kisi mushkil se guzrein, toh yeh yaad rakhein ke aap ke andar ek bohot bari taaqat hai aur aap kabhi akele nahi hain.</p>
+                    <p>Aapki hansi, aapka pagalpan, aapka har waqt sath dena, aur har choti baat par support karna—yeh sab baatein meri zindagi ko bohat haseen banati hain. Hamesha aise hi chamakte raho, logon ki zindagi mein roshni bikhairte raho aur kabhi bhi apni yeh masoomiyat mat khona.</p>
+                    <p>Thank you so much for being you and for making this world a much better place just by existing. May all your dreams come true this year!</p>
+                </div>
+                <div class="sender-tag">~ Aapka Sab Se Pyaara Dost ❤️</div>
+            </div>
+
+            <div>
+                <button class="btn" onclick="restart()">Dubara Dekhein 🔄</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- External JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
